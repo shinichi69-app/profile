@@ -597,7 +597,7 @@ body.owner-mode .btn-logout {
 display: inline-block;
 }
 .container {
-max-width: 750px;
+max-width: 900px;
 margin: 0 auto;
 padding: 80px 24px 60px 24px;
 position: relative;
@@ -748,6 +748,7 @@ padding-bottom: 24px;
 border-bottom: 1px dashed var(--border-subtle);
 margin-bottom: 32px;
 gap: 12px;
+flex-wrap: wrap;
 }
 .works-header h2 {
 font-family: var(--font-mono);
@@ -757,6 +758,7 @@ font-weight: 600;
 .header-actions {
 display: flex;
 gap: 8px;
+flex-wrap: wrap;
 }
 .tactical-grid {
 display: grid;
@@ -860,6 +862,7 @@ display: flex;
 flex-direction: column;
 gap: 10px;
 pointer-events: none;
+max-width: 90%;
 }
 .toast {
 background: #121212;
@@ -883,6 +886,380 @@ to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeOut {
 to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* =========================================================
+📡 NEW: LIVE NEWS UPDATES STYLES
+========================================================= */
+
+/* 🔴 Live Indicator */
+.live-indicator {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+margin-left: 12px;
+font-family: var(--font-mono);
+font-size: 0.75rem;
+color: #ff4444;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+vertical-align: middle;
+}
+.live-dot {
+width: 8px;
+height: 8px;
+background: #ff4444;
+border-radius: 50%;
+animation: livePulse 1.5s ease-in-out infinite;
+box-shadow: 0 0 10px #ff4444;
+}
+@keyframes livePulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* 📝 News Form Panel (Owner Only) */
+.news-form-panel {
+display: none;
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+border-radius: 6px;
+padding: 24px;
+margin-bottom: 24px;
+position: relative;
+overflow: hidden;
+}
+body.owner-mode .news-form-panel {
+display: block;
+border-color: var(--accent-premium);
+box-shadow: 0 0 20px rgba(205, 162, 80, 0.1);
+}
+.news-form-panel::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(--accent-premium), transparent);
+}
+.news-form-title {
+font-family: var(--font-mono);
+font-size: 0.9rem;
+color: var(--accent-premium);
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 8px;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+}
+.news-form-row {
+display: flex;
+gap: 12px;
+margin-bottom: 12px;
+flex-wrap: wrap;
+}
+.news-form-row .form-group {
+flex: 1;
+min-width: 200px;
+margin-bottom: 0;
+}
+.category-select {
+width: 100%;
+background: #161616;
+border: 1px solid var(--border-subtle);
+padding: 10px 12px;
+border-radius: 4px;
+color: var(--text-pure);
+font-family: var(--font-mono);
+font-size: 0.85rem;
+cursor: pointer;
+transition: var(--transition-tactical);
+appearance: none;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23737373' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: right 12px center;
+padding-right: 32px;
+}
+.category-select:focus {
+outline: none;
+border-color: var(--accent-premium);
+}
+.category-select option {
+background: #0f0f0f;
+color: var(--text-pure);
+}
+.news-textarea {
+width: 100%;
+min-height: 100px;
+background: #161616;
+border: 1px solid var(--border-subtle);
+padding: 12px;
+border-radius: 4px;
+color: var(--text-pure);
+font-family: var(--font-sans);
+font-size: 0.9rem;
+resize: vertical;
+transition: var(--transition-tactical);
+line-height: 1.6;
+}
+.news-textarea:focus {
+outline: none;
+border-color: var(--accent-premium);
+background: #1c1c1c;
+}
+.btn-post-news {
+width: 100%;
+padding: 12px;
+background: var(--accent-premium);
+color: #000;
+border: 1px solid var(--accent-premium);
+border-radius: 4px;
+font-family: var(--font-mono);
+font-weight: 700;
+font-size: 0.85rem;
+cursor: pointer;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+transition: var(--transition-tactical);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.btn-post-news:hover {
+background: transparent;
+color: var(--accent-premium);
+box-shadow: 0 0 20px rgba(205, 162, 80, 0.3);
+}
+.btn-post-news:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+}
+
+/* 📰 News Feed */
+.news-feed {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+.news-loading {
+text-align: center;
+padding: 40px;
+color: var(--text-muted);
+font-family: var(--font-mono);
+}
+.news-empty {
+text-align: center;
+padding: 60px 20px;
+color: var(--text-ghost);
+font-family: var(--font-mono);
+border: 1px dashed var(--border-subtle);
+border-radius: 6px;
+background: rgba(0, 0, 0, 0.2);
+}
+.news-empty .icon {
+font-size: 3rem;
+margin-bottom: 16px;
+opacity: 0.5;
+display: block;
+}
+
+/* 📄 News Card */
+.news-card {
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+border-left: 3px solid var(--border-subtle);
+border-radius: 4px;
+padding: 20px;
+transition: var(--transition-tactical);
+position: relative;
+animation: newsSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+backdrop-filter: blur(10px);
+}
+@keyframes newsSlideIn {
+from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+to {
+  opacity: 1;
+  transform: translateX(0);
+}
+}
+.news-card:hover {
+border-color: var(--border-active);
+border-left-color: var(--accent-premium);
+background: var(--bg-surface-hover);
+transform: translateX(4px);
+}
+.news-card.is-new {
+border-left-color: var(--accent-premium);
+animation: newsHighlight 2s ease-out forwards, newsSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes newsHighlight {
+0% { box-shadow: 0 0 30px rgba(205, 162, 80, 0.4); }
+100% { box-shadow: 0 0 0 transparent; }
+}
+
+/* Category Colors */
+.news-card[data-category="UPDATE"] { border-left-color: #4a9eff; }
+.news-card[data-category="NEWS"] { border-left-color: #2ed573; }
+.news-card[data-category="ANNOUNCEMENT"] { border-left-color: #cda250; }
+.news-card[data-category="ALERT"] { border-left-color: #ff4757; }
+.news-card[data-category="SYSTEM"] { border-left-color: #a55eea; }
+
+body.owner-mode .news-card[data-category="ANNOUNCEMENT"] {
+border-left-color: var(--accent-premium);
+}
+
+.news-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 12px;
+gap: 12px;
+flex-wrap: wrap;
+}
+.news-meta {
+display: flex;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+}
+.news-category {
+font-family: var(--font-mono);
+font-size: 0.65rem;
+padding: 3px 10px;
+border-radius: 3px;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+font-weight: 700;
+}
+.cat-UPDATE { background: rgba(74, 158, 255, 0.15); color: #4a9eff; border: 1px solid rgba(74, 158, 255, 0.3); }
+.cat-NEWS { background: rgba(46, 213, 115, 0.15); color: #2ed573; border: 1px solid rgba(46, 213, 115, 0.3); }
+.cat-ANNOUNCEMENT { background: rgba(205, 162, 80, 0.15); color: #cda250; border: 1px solid rgba(205, 162, 80, 0.3); }
+.cat-ALERT { background: rgba(255, 71, 87, 0.15); color: #ff4757; border: 1px solid rgba(255, 71, 87, 0.3); }
+.cat-SYSTEM { background: rgba(165, 94, 234, 0.15); color: #a55eea; border: 1px solid rgba(165, 94, 234, 0.3); }
+
+.news-time {
+font-family: var(--font-mono);
+font-size: 0.7rem;
+color: var(--text-ghost);
+letter-spacing: 0.05em;
+}
+.news-new-badge {
+font-family: var(--font-mono);
+font-size: 0.6rem;
+background: var(--accent-premium);
+color: #000;
+padding: 2px 8px;
+border-radius: 3px;
+font-weight: 700;
+animation: newBadgePulse 2s ease-in-out infinite;
+letter-spacing: 0.1em;
+}
+@keyframes newBadgePulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.6; }
+}
+.news-title {
+font-family: var(--font-sans);
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-pure);
+margin-bottom: 8px;
+line-height: 1.4;
+}
+.news-content {
+font-family: var(--font-sans);
+font-size: 0.9rem;
+color: var(--text-muted);
+line-height: 1.7;
+white-space: pre-wrap;
+word-wrap: break-word;
+}
+.news-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 16px;
+padding-top: 12px;
+border-top: 1px dashed var(--border-subtle);
+}
+.news-author {
+font-family: var(--font-mono);
+font-size: 0.7rem;
+color: var(--text-ghost);
+letter-spacing: 0.05em;
+}
+.btn-delete-news {
+display: none;
+background: transparent;
+border: 1px solid rgba(255, 85, 85, 0.3);
+color: #ff5555;
+padding: 4px 12px;
+border-radius: 3px;
+font-family: var(--font-mono);
+font-size: 0.7rem;
+cursor: pointer;
+transition: var(--transition-tactical);
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+body.owner-mode .btn-delete-news {
+display: inline-block;
+}
+.btn-delete-news:hover {
+background: #ff5555;
+color: #fff;
+border-color: #ff5555;
+}
+
+/* 📊 News Stats Bar */
+.news-stats-bar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 12px 16px;
+background: rgba(0, 0, 0, 0.3);
+border: 1px solid var(--border-subtle);
+border-radius: 4px;
+margin-bottom: 20px;
+font-family: var(--font-mono);
+font-size: 0.75rem;
+color: var(--text-muted);
+flex-wrap: wrap;
+gap: 12px;
+}
+.news-stats-bar strong {
+color: var(--text-pure);
+font-size: 0.9rem;
+}
+body.owner-mode .news-stats-bar strong {
+color: var(--accent-premium);
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+.news-card {
+  padding: 16px;
+}
+.news-title {
+  font-size: 1rem;
+}
+.news-header {
+  flex-direction: column;
+  gap: 8px;
+}
+.news-form-row {
+  flex-direction: column;
+  gap: 12px;
+}
+.news-form-row .form-group {
+  min-width: 100%;
+}
 }
 </style>
 </head>
@@ -979,6 +1356,7 @@ to { opacity: 0; transform: translateY(-10px); }
 <div class="card-actions">
 <button class="btn-primary" onclick="switchView('view-works')">VIEW WORK</button>
 <button class="btn-primary" onclick="switchView('view-tools')">VIEW TOOLS</button>
+<button class="btn-primary" onclick="switchView('view-news')">📡 LIVE UPDATES</button>
 <button class="btn-primary btn-personal-access" onclick="switchView('view-personal')">PERSONAL TOOLS</button>
 </div>
 </main>
@@ -1112,6 +1490,69 @@ to { opacity: 0; transform: translateY(-10px); }
         </a>
     </section>
 </div>
+
+<!-- 📡 NEW: LIVE NEWS UPDATES VIEW -->
+<div id="view-news" class="view-container hidden">
+    <header class="works-header">
+        <h2>// 📡 LIVE UPDATES <span class="live-indicator"><span class="live-dot"></span>LIVE</span></h2>
+        <div class="header-actions">
+            <button class="btn-back" onclick="switchView('view-home')">[ HOME ]</button>
+        </div>
+    </header>
+
+    <!-- Owner Posting Form (Hidden for Visitors) -->
+    <section class="news-form-panel" id="news-form-panel">
+        <div class="news-form-title">
+            <span>👑</span>
+            <span>OWNER POSTING TERMINAL</span>
+        </div>
+        <form id="news-form">
+            <div class="news-form-row">
+                <div class="form-group">
+                    <label for="news-category">CATEGORY</label>
+                    <select id="news-category" class="category-select" required>
+                        <option value="UPDATE">🔵 UPDATE - อัพเดทระบบ</option>
+                        <option value="NEWS">🟢 NEWS - ข่าวสารทั่วไป</option>
+                        <option value="ANNOUNCEMENT">🟡 ANNOUNCEMENT - ประกาศสำคัญ</option>
+                        <option value="ALERT">🔴 ALERT - แจ้งเตือนด่วน</option>
+                        <option value="SYSTEM">🟣 SYSTEM - ระบบ</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="news-title">TITLE (หัวข้อ)</label>
+                <input type="text" id="news-title" class="form-control" placeholder="หัวข้อข่าว..." required maxlength="120">
+            </div>
+            <div class="form-group">
+                <label for="news-content">CONTENT (เนื้อหา)</label>
+                <textarea id="news-content" class="news-textarea" placeholder="พิมพ์เนื้อหาข่าวที่นี่..." required maxlength="2000"></textarea>
+            </div>
+            <button type="submit" class="btn-post-news" id="btn-post-news">
+                <span>📤</span>
+                <span>PUBLISH NOW</span>
+            </button>
+        </form>
+    </section>
+
+    <!-- News Stats -->
+    <div class="news-stats-bar">
+        <span>TOTAL POSTS: <strong id="news-total-count">0</strong></span>
+        <span>LAST UPDATE: <strong id="news-last-update">—</strong></span>
+        <span>STATUS: <strong style="color: #2ed573;">● CONNECTED</strong></span>
+    </div>
+
+    <!-- News Feed -->
+    <section class="news-feed" id="news-feed">
+        <div class="news-loading" id="news-loading">
+            <p>📡 กำลังโหลดข่าวสาร...</p>
+        </div>
+        <div class="news-empty" id="news-empty" style="display: none;">
+            <span class="icon">📭</span>
+            <p>ยังไม่มีข่าวสารในขณะนี้</p>
+        </div>
+    </section>
+</div>
+
 <script>
 (() => {
 'use strict';
@@ -1198,6 +1639,7 @@ switchView('view-home');
 });
 })();
 </script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -1213,8 +1655,16 @@ getDoc,
 setDoc,
 updateDoc,
 increment,
-onSnapshot
+onSnapshot,
+collection,
+query,
+orderBy,
+limit,
+addDoc,
+deleteDoc,
+serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const firebaseConfig = {
 apiKey: "AIzaSyCGG103Vc3C7xhgW-4XQRU4K0OzuotLx-I",
 authDomain: "login-15303.firebaseapp.com",
@@ -1228,7 +1678,10 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const roleTag = document.getElementById('role-tag');
+let currentUser = null;
+
 onAuthStateChanged(auth, (user) => {
+currentUser = user;
 if (user) {
 document.body.classList.add('owner-mode');
 if (roleTag) roleTag.textContent = '[ OWNER ]';
@@ -1264,6 +1717,10 @@ window.showToast("เกิดข้อผิดพลาดในการอ�
 }
 });
 }
+
+// ==============================
+// 👁️ VISITOR COUNTER
+// ==============================
 const visitorDocRef = doc(db, "stats", "visitors");
 const visitorCountEl = document.getElementById('visitor-count');
 onSnapshot(visitorDocRef, (docSnap) => {
@@ -1291,6 +1748,206 @@ if(visitorCountEl) visitorCountEl.textContent = "SYS_ERR";
 }
 }
 recordVisit();
+
+// ==============================
+// 📡 LIVE NEWS UPDATES SYSTEM
+// ==============================
+const newsFeed = document.getElementById('news-feed');
+const newsLoading = document.getElementById('news-loading');
+const newsEmpty = document.getElementById('news-empty');
+const newsTotalCount = document.getElementById('news-total-count');
+const newsLastUpdate = document.getElementById('news-last-update');
+const newsForm = document.getElementById('news-form');
+const btnPostNews = document.getElementById('btn-post-news');
+
+let newsUnsubscribe = null;
+let knownNewsIds = new Set();
+let isFirstLoad = true;
+
+// 📅 Format Timestamp
+function formatTimestamp(timestamp) {
+  if (!timestamp) return '—';
+  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+  const now = new Date();
+  const diffMs = now - date;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+  
+  if (diffMins < 1) return 'เมื่อสักครู่';
+  if (diffMins < 60) return `${diffMins} นาทีที่แล้ว`;
+  if (diffHours < 24) return `${diffHours} ชั่วโมงที่แล้ว`;
+  if (diffDays < 7) return `${diffDays} วันที่แล้ว`;
+  
+  return date.toLocaleString('th-TH', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+// 🎨 Render News Card
+function renderNewsCard(news, isNew = false) {
+  const card = document.createElement('article');
+  card.className = `news-card${isNew ? ' is-new' : ''}`;
+  card.dataset.category = news.category || 'NEWS';
+  card.dataset.id = news.id;
+  
+  const isNewBadge = isNew && !isFirstLoad ? '<span class="news-new-badge">NEW</span>' : '';
+  
+  card.innerHTML = `
+    <div class="news-header">
+      <div class="news-meta">
+        <span class="news-category cat-${news.category || 'NEWS'}">${news.category || 'NEWS'}</span>
+        ${isNewBadge}
+      </div>
+      <span class="news-time">🕒 ${formatTimestamp(news.timestamp)}</span>
+    </div>
+    <h3 class="news-title">${escapeHtml(news.title || 'ไม่มีหัวข้อ')}</h3>
+    <div class="news-content">${escapeHtml(news.content || '')}</div>
+    <div class="news-footer">
+      <span class="news-author">📝 ${escapeHtml(news.author || 'SYSTEM')}</span>
+      <button class="btn-delete-news" data-id="${news.id}">🗑 ลบ</button>
+    </div>
+  `;
+  
+  return card;
+}
+
+// 🔒 Escape HTML
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// 📡 Initialize Real-time News Listener
+function initNewsListener() {
+  if (newsUnsubscribe) newsUnsubscribe();
+  
+  const newsQuery = query(
+    collection(db, 'updates'),
+    orderBy('timestamp', 'desc'),
+    limit(50)
+  );
+  
+  newsUnsubscribe = onSnapshot(newsQuery, (snapshot) => {
+    if (!newsFeed) return;
+    
+    const currentIds = new Set();
+    const newsCards = [];
+    
+    snapshot.forEach((docSnap) => {
+      const data = docSnap.data();
+      const id = docSnap.id;
+      currentIds.add(id);
+      
+      const isNew = !knownNewsIds.has(id) && !isFirstLoad;
+      newsCards.push(renderNewsCard({ ...data, id }, isNew));
+    });
+    
+    // Update known IDs
+    knownNewsIds = currentIds;
+    
+    // Clear and re-render
+    newsFeed.innerHTML = '';
+    
+    if (newsCards.length === 0) {
+      newsLoading.style.display = 'none';
+      newsEmpty.style.display = 'block';
+      newsFeed.appendChild(newsEmpty);
+    } else {
+      newsLoading.style.display = 'none';
+      newsEmpty.style.display = 'none';
+      newsCards.forEach(card => newsFeed.appendChild(card));
+    }
+    
+    // Update stats
+    if (newsTotalCount) newsTotalCount.textContent = newsCards.length;
+    if (newsLastUpdate && newsCards.length > 0) {
+      const latestData = snapshot.docs[0].data();
+      newsLastUpdate.textContent = formatTimestamp(latestData.timestamp);
+    }
+    
+    // Bind delete buttons (Owner only)
+    document.querySelectorAll('.btn-delete-news').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const newsId = e.target.dataset.id;
+        if (!currentUser) {
+          window.showToast('ไม่มีสิทธิ์ลบข่าว', 'error');
+          return;
+        }
+        if (!confirm('ยืนยันการลบข่าวนี้?')) return;
+        
+        try {
+          await deleteDoc(doc(db, 'updates', newsId));
+          window.showToast('ลบข่าวสำเร็จ', 'success');
+        } catch (error) {
+          console.error('Delete error:', error);
+          window.showToast('ลบไม่สำเร็จ', 'error');
+        }
+      });
+    });
+    
+    isFirstLoad = false;
+    
+  }, (error) => {
+    console.error('News Listener Error:', error);
+    if (newsLoading) {
+      newsLoading.innerHTML = '<p style="color: #ff5555;">❌ เกิดข้อผิดพลาดในการโหลดข่าวสาร</p>';
+    }
+  });
+}
+
+// 📝 Post News Form Handler
+if (newsForm) {
+  newsForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (!currentUser) {
+      window.showToast('กรุณาเข้าสู่ระบบก่อนโพสต์ข่าว', 'error');
+      return;
+    }
+    
+    const category = document.getElementById('news-category').value;
+    const title = document.getElementById('news-title').value.trim();
+    const content = document.getElementById('news-content').value.trim();
+    
+    if (!title || !content) {
+      window.showToast('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+      return;
+    }
+    
+    btnPostNews.disabled = true;
+    btnPostNews.innerHTML = '<span>⏳</span><span>PUBLISHING...</span>';
+    
+    try {
+      await addDoc(collection(db, 'updates'), {
+        category,
+        title,
+        content,
+        author: 'OWNER',  // ✅ ใช้ชื่อแทนอีเมล
+        timestamp: serverTimestamp()
+      });
+      
+      newsForm.reset();
+      window.showToast('โพสต์ข่าวสำเร็จ! 📡', 'success');
+      
+    } catch (error) {
+      console.error('Post error:', error);
+      window.showToast('โพสต์ไม่สำเร็จ: ' + error.message, 'error');
+    } finally {
+      btnPostNews.disabled = false;
+      btnPostNews.innerHTML = '<span>📤</span><span>PUBLISH NOW</span>';
+    }
+  });
+}
+
+// 🚀 Initialize news listener when page loads
+initNewsListener();
+
 </script>
 </body>
 </html>
